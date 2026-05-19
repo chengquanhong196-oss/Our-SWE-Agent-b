@@ -1,0 +1,25 @@
+# 通用
+node_modules/
+*.log
+.env
+.env.local
+dist/
+build/
+__pycache__/
+*.pyc
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Agent 临时文件
+agents/*/tmp/
+agents/*/out/
+agents/*/cache/
+agents/*/.env
+
+# 训练场输出
+arena/judge/output/
