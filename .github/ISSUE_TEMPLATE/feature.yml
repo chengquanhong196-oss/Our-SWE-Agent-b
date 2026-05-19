@@ -1,0 +1,31 @@
+name: 功能请求
+about: 提议新功能或改进
+body:
+  - type: markdown
+    attributes:
+      value: |
+        💡 想要某个新功能？在这里提。
+
+  - type: textarea
+    id: description
+    attributes:
+      label: 功能描述
+      description: 你想要什么？
+      placeholder: 例如：agent 应该能自动识别 xxx 场景...
+    validations:
+      required: true
+
+  - type: textarea
+    id: motivation
+    attributes:
+      label: 为什么需要这个功能？
+      description: 当前有什么问题？解决了什么痛点？
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: 期望的实现方式
+      description: 如果你有想法，可以简单描述
+      placeholder: （可选）
