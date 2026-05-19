@@ -55,7 +55,7 @@ git commit -m "chore: remove placeholder README before subtree merge"
 git subtree add --prefix=agents/agent-b agent-b main --squash
 ```
 
-> ⚠️ 如果你的分支不是 `main`，把上面命令里的 `main` 换成实际分支名，比如 `feature/sprint1-foundation`。
+> 如果你的分支不是 `main`，把上面命令里的 `main` 换成实际分支名。
 
 ### 第 5 步：验证并推送
 
@@ -88,7 +88,7 @@ git commit -m "chore: remove placeholder before subtree merge"
 git subtree add --prefix=agents/agent-b agent-b main
 ```
 
-这样对方仓库的每一次 commit 都会保留。缺点是会让协作仓库的 log 变得很乱。
+这样对方仓库的每一次 commit 都会保留。
 
 ### Q3: 合并后如何拉取原仓库的更新
 
@@ -102,16 +102,7 @@ git subtree pull --prefix=agents/agent-b agent-b main --squash
 git subtree push --prefix=agents/agent-b agent-b main
 ```
 
-> ⚠️ 强烈建议：**不要两边同时改**。要么在自己的原仓库开发然后 `pull` 进来，要么只在协作仓库里改然后 `push` 回去。两边同时改会导致冲突。
-
-### Q5: 我的仓库有子模块（submodule），会出问题吗
-
-subtree 对 submodule 的处理是原样保留。但如果 submodule 的路径是相对路径，合并后可能需要调整。遇到问题时先在本地验证：
-
-```bash
-cd agents/agent-b
-git submodule update --init --recursive
-```
+> 强烈建议：**不要两边同时改**。要么在自己的原仓库开发然后 `pull` 进来，要么只在协作仓库里改然后 `push` 回去。
 
 ## 完成检查清单
 
