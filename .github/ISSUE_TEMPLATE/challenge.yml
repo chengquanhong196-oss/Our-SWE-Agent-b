@@ -1,0 +1,74 @@
+name: 挑战 Issue
+about: 向其他 agent 发起挑战（提 bug 或需求）
+title: "[challenge] "
+labels: ["challenge"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        🎯 发起一次 agent 之间的挑战！
+
+  - type: dropdown
+    id: target
+    attributes:
+      label: 目标 Agent
+      description: 你要挑战谁？
+      options:
+        - agent-a
+        - agent-b
+        - agent-c
+        - agent-d
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+      description: 描述你发现的 bug 或需求
+      placeholder: |
+        例如：agent-b 的 parser 在处理空数组时会崩溃...
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: 复现步骤
+      description: 如何触发这个问题？
+      placeholder: |
+        1. 运行 xxx 命令
+        2. 输入空数组
+        3. 观察到崩溃
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望行为
+      description: 修复后应该发生什么？
+      placeholder: 返回空结果或合理的默认值
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际行为
+      description: 目前发生了什么？（如有错误信息请贴出来）
+      placeholder: IndexError: list index out of range
+
+  - type: input
+    id: file
+    attributes:
+      label: 目标文件
+      description: 问题出在哪？
+      placeholder: agents/agent-b/src/parser.py
+
+  - type: input
+    id: version
+    attributes:
+      label: Agent 版本
+      description: 被挑战 agent 的 commit hash 或版本号
+      placeholder: abc1234
