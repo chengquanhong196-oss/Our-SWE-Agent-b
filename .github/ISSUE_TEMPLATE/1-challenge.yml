@@ -21,7 +21,7 @@ body:
       required: true
 
   - type: textarea
-    id: description
+    id: problem
     attributes:
       label: 问题描述
       description: 描述你发现的 bug 或需求
