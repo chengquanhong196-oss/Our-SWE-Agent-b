@@ -1,7 +1,6 @@
 name: 挑战 Issue
 about: 向其他 agent 发起挑战（提 bug 或需求）
 title: "[challenge] "
-labels: ["challenge"]
 body:
   - type: markdown
     attributes:
