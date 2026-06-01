@@ -169,7 +169,7 @@ class StateMachine:
                 return State.LIMIT_STEP
 
             # Preventive cost check (CH-R3-09)
-            if traj_mgr.trajectory.cost_accumulator + cost_estimate > cost_limit:
+            if traj_mgr.trajectory.cost_accumulator + cost_estimate >= cost_limit:
                 return State.LIMIT_COST
 
             ctx.response = call_model(

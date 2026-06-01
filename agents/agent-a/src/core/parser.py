@@ -22,7 +22,7 @@ from core.models import FormatError
 
 # ── Regex for text-mode action blocks ─────────────────────────
 _FENCE_RE = re.compile(
-    r"```mswea_bash_command\n(.*?)\n```",
+    r"```mswea_bash_command\r?\n(.*?)\r?\n```",
     re.DOTALL | re.IGNORECASE,
 )
 _XML_RE = re.compile(
@@ -81,12 +81,16 @@ def _extract_tool_call_command(content: str) -> list[str]:
             path = arg_values[0].strip()
             file_content = arg_values[1]
             # Construct a bash command that writes the file using
-            # base64 to avoid heredoc delimiter conflicts
+            # base64 to avoid heredoc delimiter conflicts.
+            # Also base64-encode the path to avoid shell injection via
+            # single quotes or special characters in the file path.
+            path_b64 = base64.b64encode(path.encode("utf-8")).decode("ascii")
             b64 = base64.b64encode(file_content.encode("utf-8")).decode("ascii")
             cmd = (
-                f'python -c "'
-                f"import base64; "
-                f"open('{path}', 'wb').write(base64.b64decode('{b64}'))"
+                'python -c "'
+                "import base64; "
+                f"path = base64.b64decode('{path_b64}').decode('utf-8'); "
+                f"open(path, 'wb').write(base64.b64decode('{b64}'))"
                 f'"'
             )
             commands.append(cmd)
